@@ -42,7 +42,7 @@ Settings → Capabilities → Skills.
 **Manual**: copy `skills/<name>/` into your agent's skills folder (`.claude/skills/`,
 `.agents/skills/`, …).
 
-The skills ship one tool, `scripts/rinho.mjs` (Node.js 18+, no dependencies; build `611f9b870d6a`):
+The skills ship one tool, `scripts/rinho.mjs` (Node.js 18+, no dependencies; build `e738d7e41d1b`):
 `validate`, `explain`, `zones from-csv|assign|list|build|inspect`. The same file plus the serial
 driver is the npm package `rinho-serial` (`ports`, `query`, `send`, `run`, `restore`, `zones load`). Agents that
 can't run scripts use the same validator over HTTP: `POST https://config.rinho.com.ar/api/validate`.
