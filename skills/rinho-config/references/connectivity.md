@@ -62,7 +62,15 @@ Checked on Wialon Hosting with a Zero and a Spider on 1.09.28.T63 (November 2026
   manual is rejected). Measured limits: a 229-character template was refused without any reply, 212
   worked (the validator warns above 212).
   - Zero: `>SUC00 QWD0| $rep_num:1:| #| $,cel_level:1:'CSQ',pwr_int:2:'V/100'<`
-  - Spider / Smart: `>SUC00 QWD0| $rep_num:1:| #| $,cel_level:1:'CSQ',pwr_int:2:'V/100',rpm:1:'ECU(0;0)',fuel_lvl:2:'ECU(2;0)',odometer:2:'ECU(3;0)',odoliter:2:'ECU(4;0)',refr_temp:1:'ECU(6;0)',oil_press:1:'ECU(7;0)',trip_time:2:'ECU(10;0)'<`
+  - Spider / Smart: `>SUC00 QWD0| $rep_num:1:| #| $,cel_level:1:'CSQ',pwr_int:2:'V/100',rpm:2:'ECU(0)',fuel_lvl:2:'ECU(2)',odometer:2:'ECU(3):%.0f',odoliter:2:'ECU(4)',refr_temp:2:'ECU(6)',oil_press:2:'ECU(7)',trip_time:2:'ECU(10)'<`
+    (`ECU(n)` = `ECU(n;0)`: it saves characters).
+  - **The type must match the value or the device drops the WHOLE report, silently** (no position, no
+    error, nothing stored): type 1 takes integers only, type 2 takes plain decimals (and integers),
+    type 3 is text. `ECU(...)`, `MBS(...)` and any division can have decimals: use type 2, or type 1
+    with `:%.0f`. With `rpm:1:'ECU(0)'` only 1 report in 8 got through (J1939 RPM moves in 0.125 steps).
+  - Without a format, values from 1,000,000 on are printed as `1e+06`, which type 1 and 2 both
+    reject: add `:%.0f` to `OT`, `OP`, `HO`, `TICK`, `ECU(3)` (odometer) and `ECU(n;2)` (age in ms). The validator warns about
+    both cases (`WIALON_PARAM_DROPS_REPORT`).
   - In IPS `'CHN'` is not resolved (the literal text arrives), `'OT'` is in **metres**, `ECU(...)`
     fields arrive as 0 without a CAN bus, and an event id with letters (`1E`) is not a valid
     integer: Wialon drops `rep_num`. Use digit-only event ids with IPS.
