@@ -67,7 +67,7 @@ Firmware: Spider 1.00.00 · Smart 1.00.00
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCXSMS` | set | `SCXSMSaabbbbb` | `SCXSMS0303000` | Configura cantidad de reintentos y tiempo entre reintentos para reportes vía SMS |
+| `SCXSMS` | set | `SCXSMSaabbbbb` | `SCXSMS0300030` | Configura cantidad de reintentos y tiempo entre reintentos para reportes vía SMS |
 | `QCXSMS` | query | `QCXSMS` | `QCXSMS` | Consulta la configuración actual de reintentos SMS |
 
 ### Comando CXSMW
@@ -104,7 +104,7 @@ Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
 | `QAPW` | query | `QAPWaa` | `QAPW00` | Consulta la configuración de un punto de acceso WiFi |
-| `SAPW` | set | `SAPWaasid,pass,ip,subnetmask,gateway` | `SAPW00RedWifi,123456789` | Configura un punto de acceso WiFi para conexión como cliente |
+| `SAPW` | set | `SAPWaasid,pass,ip,subnetmask,gateway` | `SAPW00RedWifi,Vk93mRt2qa` | Configura un punto de acceso WiFi para conexión como cliente |
 
 ### Comando APX
 
@@ -135,12 +135,13 @@ Firmware: Zero 1.09.19 · Spider 1.09.19 · Smart 1.09.19
 Configuración general del módulo WiFi: activación, modo de operación y reportes automáticos  
 Docs: https://docs.rinho.com.ar/comandos/comunicaciones/configuracion-wifi/comando-cxwif
 
-Firmware: Zero 1.00.00 (AP en modo cliente (SCXWIF1,2 y SAPY) desde v1.09.20) · Spider 1.00.00 (AP en modo cliente (SCXWIF1,2 y SAPY) desde v1.09.20) · Smart 1.00.00 (AP en modo cliente (SCXWIF1,2 y SAPY) desde v1.09.20)
+Firmware: Zero 1.00.00 (AP en modo cliente (SCXWIF1,2 y SAPY) desde v1.09.20; autodestino 2 y QWIFC desde v1.09.29) · Spider 1.00.00 (AP en modo cliente (SCXWIF1,2 y SAPY) desde v1.09.20; autodestino 2 y QWIFC desde v1.09.29) · Smart 1.00.00 (AP en modo cliente (SCXWIF1,2 y SAPY) desde v1.09.20; autodestino 2 y QWIFC desde v1.09.29)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
 | `QCXWIF` | query | `QCXWIF` | `QCXWIF` | Consulta la configuración actual del módulo WiFi |
 | `SCXWIF` | set | `SCXWIFwifipwr,apmode,autodestiny` | `SCXWIF1,0,1` | Configura el comportamiento global del módulo WiFi |
+| `QWIFC` | query | `QWIFC` | `QWIFC` | Canal actual de los reportes (main y back) y contadores de los pases al WiFi (desde v1.09.29) |
 
 ### Comando WS
 
@@ -151,7 +152,7 @@ Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SWS` | set | `SWSa,b,cc..cc,dddd,e,botón1/cmd1,...` | `SWSE,0,Sistema de Control,1234,1,Open Lock/SSSU1211,Reset/SRESET` | Configura el servidor web embebido con botones personalizados y autenticación |
+| `SWS` | set | `SWSa,b,cc..cc,dddd,e,botón1/cmd1,...` | `SWSE,0,Sistema de Control,7351,0,Open Lock/SSSU1211,Reset/SRESET` | Configura el servidor web embebido con botones personalizados y autenticación |
 | `QWS` | query | `QWS` | `QWS` | Consulta la configuración actual del servidor web |
 | `SWSD` | action | `SWSD` | `SWSD` | Deshabilita el servidor web integrado |
 
@@ -164,7 +165,7 @@ Firmware: Zero 1.09.24 · Spider 1.09.24 · Smart 1.09.24
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCFW` | set | `SCFW[^]"<url>.pack"` | `SCFW"http://fota.rinho.com.ar/dfota/v1-v2.pack"` | Dispara un DFOTA del firmware del módem descargando el paquete delta desde una URL. El prefijo ^ fuerza la actualización aun con batería baja (omite la verificación previa) |
+| `SCFW` | set | `SCFW[^]"<url>.pack"` | `SCFW"http://servidor.ejemplo.com/dfota/v1-v2.pack"` | Dispara un DFOTA del firmware del módem descargando el paquete delta desde una URL. El prefijo ^ fuerza la actualización aun con batería baja (omite la verificación previa) |
 | `QCFW` | query | `QCFW` | `QCFW` | Consulta la fase y el progreso del DFOTA del módem |
 
 ### Comando COPS
@@ -172,7 +173,7 @@ Firmware: Zero 1.09.24 · Spider 1.09.24 · Smart 1.09.24
 Configuración del registro de red y selección de operador (automático, RAT forzada 2G/4G, operador manual con fallback o string COPS crudo) más el gestor de registro robusto SCRM  
 Docs: https://docs.rinho.com.ar/comandos/comunicaciones/datos-moviles/comando-cops
 
-Firmware: Zero 1.00.00 (Modos 2G/4G/M y SCRM desde v1.09.24) · Spider 1.00.00 (Modos 2G/4G/M y SCRM desde v1.09.24) · Smart 1.00.00 (Modos 2G/4G/M y SCRM desde v1.09.24)
+Firmware: Zero 1.00.00 (Modos 2G/4G/M y SCRM desde v1.09.24.T1) · Spider 1.00.00 (Modos 2G/4G/M y SCRM desde v1.09.24.T1) · Smart 1.00.00 (Modos 2G/4G/M y SCRM desde v1.09.24.T1)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -185,25 +186,49 @@ Firmware: Zero 1.00.00 (Modos 2G/4G/M y SCRM desde v1.09.24) · Spider 1.00.00 (
 Configura el APN para conexión de datos GPRS/LTE del operador celular  
 Docs: https://docs.rinho.com.ar/comandos/comunicaciones/datos-moviles/comando-cxapn
 
-Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
+Firmware: Zero 1.00.00 (APN automático (SCXAA) desde v1.09.27.T11) · Spider 1.00.00 (APN automático (SCXAA) desde v1.09.27.T11) · Smart 1.00.00 (APN automático (SCXAA) desde v1.09.27.T11)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
 | `SCXAP` | set | `SCXAPxhost,usuario,password` | `SCXAPN internet.ctimovil.com.ar,,` | Configura el APN para conexión de datos GPRS/LTE del operador celular |
 | `QCXAP` | query | `QCXAPx` | `QCXAPN` | Consulta la configuración de APN |
-| `SCXAA` | set | `SCXAA[en]` | `SCXAA1` | Habilita o deshabilita el APN automático |
+| `SCXAA` | set | `SCXAA[en]` | `SCXAA1` | Habilita o deshabilita el APN automático (sólo actúa cuando el APN está vacío; equipos IoT desde v1.09.27.T11) |
 | `QCXAA` | query | `QCXAA` | `QCXAA` | Consulta si el APN automático está habilitado |
+
+### Comando CXGT6
+
+Configura el canal GT06 - período del latido, zona horaria, tipo de paquete de posición y tabla de alarmas  
+Docs: https://docs.rinho.com.ar/comandos/comunicaciones/datos-moviles/comando-cxgt6
+
+Firmware: Zero 1.09.29.T8 · Spider 1.09.29.T8 · Smart 1.09.29.T8
+
+| Command | Type | Syntax | Example | What it does |
+|---|---|---|---|---|
+| `SCXGT6` | set | `SCXGT6<hb>,<zona>,<tipo>[,<EE>:<AA>]...` | `SCXGT660,-180,0,61:01,62:06` | Configura el canal GT06 (período del latido, zona horaria, tipo de paquete y tabla de alarmas). Un campo vacío conserva el valor anterior |
+| `QCXGT6` | query | `QCXGT6` | `QCXGT6` | Consulta la configuración del canal GT06 |
+
+### Comando CXIDS
+
+Elige con qué identidad (ID configurado, IMEI o número de serie) se presenta el equipo ante cada servidor  
+Docs: https://docs.rinho.com.ar/comandos/comunicaciones/datos-moviles/comando-cxids
+
+Firmware: Zero 1.09.31 · Spider 1.09.31 · Smart 1.09.31
+
+| Command | Type | Syntax | Example | What it does |
+|---|---|---|---|---|
+| `SCXIDS` | set | `SCXIDSm,c` | `SCXIDS1,B` | Fija la identidad que usa el equipo en un canal (principal o respaldo). Lo puede mandar el propio servidor para su canal |
+| `QCXIDS` | query | `QCXIDS[c]` | `QCXIDSB` | Consulta la identidad de un canal, o de los dos |
 
 ### Comando CXIP
 
 Configura el protocolo TCP/UDP para servidores principal y backup  
 Docs: https://docs.rinho.com.ar/comandos/comunicaciones/datos-moviles/comando-cxip
 
-Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
+Firmware: Zero 1.00.00 (modo W (Wialon IPS) desde v1.09.19.T6; modo G (GT06) desde v1.09.29.T7; comandos de la plataforma, alarmas y CXGT6 desde v1.09.29.T8) · Spider 1.00.00 (modo W (Wialon IPS) desde v1.09.19.T6; modo G (GT06) desde v1.09.29.T7; comandos de la plataforma, alarmas y CXGT6 desde v1.09.29.T8) · Smart 1.00.00 (modo W (Wialon IPS) desde v1.09.19.T6; modo G (GT06) desde v1.09.29.T7; comandos de la plataforma, alarmas y CXGT6 desde v1.09.29.T8)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCXIP` | set | `SCXIP[proto_main][proto_back][ventana]` | `SCXIPPP5` | Configura el protocolo TCP/UDP/Wialon IPS para servidores principal y backup |
+| `SCXIP` | set | `SCXIP[proto_main][proto_back][ventana]` | `SCXIPPP5` | Configura el protocolo TCP/UDP/Wialon IPS/GT06 para servidores principal y backup |
 | `QCXIP` | query | `QCXIP` | `QCXIP` | Consulta la configuración actual del protocolo TCP/UDP |
 
 ### Comando CXUDPSRC
@@ -260,25 +285,25 @@ Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
 Configuración de la password de Wialon IPS 1.0 y generación manual de mensajes de datos (#D# / #SD#) para integración con plataformas compatibles  
 Docs: https://docs.rinho.com.ar/comandos/comunicaciones/datos-moviles/comando-wl
 
-Firmware: Zero 1.09.19 (Wialon IPS 1.0) · Spider 1.09.19 (Wialon IPS 1.0) · Smart 1.09.19 (Wialon IPS 1.0)
+Firmware: Zero 1.09.19.T6 (Wialon IPS 1.0) · Spider 1.09.19.T6 (Wialon IPS 1.0) · Smart 1.09.19.T6 (Wialon IPS 1.0)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SWL` | set | `SWLpassword` | `SWL1234` | Configura la password (clave de autenticación) del protocolo Wialon IPS 1.0 |
+| `SWL` | set | `SWLpassword` | `SWLq7Wr52x` | Configura la password (clave de autenticación) del protocolo Wialon IPS 1.0 |
 | `QWL` | query | `QWL` | `QWL` | Consulta la password de Wialon IPS 1.0 configurada |
 | `QWD` | query | `QWD[n]` | `QWD` | Genera manualmente un mensaje de datos Wialon IPS (data #D# o short data #SD#) |
 
 ### Comando CXJMD
 
-Configuración del tiempo de espera para confirmar fin de interferencia de jamming  
+Configura cuánto se posterga el reinicio del módem celular mientras dura un jamming  
 Docs: https://docs.rinho.com.ar/comandos/comunicaciones/deteccion-de-jamming/comando-cxjmd
 
-Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
+Firmware: Zero 1.09.15.T6 · Spider 1.09.15.T6 · Smart 1.09.15.T6
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCXJMD` | set | `SCXJMD[tiempo]` | `SCXJMD015` | Configura el tiempo de espera antes de confirmar que una interferencia de jamming ha finalizado |
-| `QCXJMD` | query | `QCXJMD` | `QCXJMD` | Consulta la configuración actual del tiempo de espera para detección de jamming |
+| `SCXJMD` | set | `SCXJMD[tiempo]` | `SCXJMD015` | Configura el tiempo máximo que se posterga el reinicio del módem mientras hay jamming |
+| `QCXJMD` | query | `QCXJMD` | `QCXJMD` | Consulta la postergación máxima configurada |
 
 ### Comando JMD
 
@@ -478,7 +503,7 @@ Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
 Descarga asíncrona de geocercas por HTTP hacia el equipo (SZONES), con cancelación (SZONESC), borrado del slot (SZONESD) y consulta de estado (QZONES)  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-consulta-procesos-y-calculos-referentes-al-gps/comando-zones
 
-Firmware: Zero 1.09.21 (SZONESC / SZONESD desde v1.09.21) · Spider 1.09.21 (SZONESC / SZONESD desde v1.09.21) · Smart 1.09.21 (SZONESC / SZONESD desde v1.09.21)
+Firmware: Zero 1.09.21 (SZONESC / SZONESD desde v1.09.21; borrado del registro al cambiar el reparto (SZMODE / SZFRAC) desde v1.09.29.T9) · Spider 1.09.21 (SZONESC / SZONESD desde v1.09.21; borrado del registro al cambiar el reparto (SZMODE / SZFRAC) desde v1.09.29.T9) · Smart 1.09.21 (SZONESC / SZONESD desde v1.09.21; borrado del registro al cambiar el reparto (SZMODE / SZFRAC) desde v1.09.29.T9)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -486,9 +511,9 @@ Firmware: Zero 1.09.21 (SZONESC / SZONESD desde v1.09.21) · Spider 1.09.21 (SZO
 | `SZONESC` | action | `SZONESC` | `SZONESC` | Cancela una descarga de geocercas en curso (idempotente) |
 | `SZONESD` | action | `SZONESD` | `SZONESD` | Descarga y borra el slot de geocercas del equipo (alias limpio del legacy SZONES**D) |
 | `QZONES` | query | `QZONES` | `QZONES` | Consulta el estado del slot de geocercas (cargado / vacío / deshabilitado) |
-| `SZMODE` | set | `SZMODE[modo][F]` | `SZMODE1` | Habilita o deshabilita el almacenamiento de geocercas. Reinicia el equipo |
+| `SZMODE` | set | `SZMODE[modo][F]` | `SZMODE1` | Habilita o deshabilita el almacenamiento de geocercas. Si el modo cambia, reinicia el equipo y (desde v1.09.29.T9) borra el registro interno y las geocercas |
 | `QZMODE` | query | `QZMODE` | `QZMODE` | Consulta el modo de geocercas y el reparto de memoria |
-| `SZFRAC` | set | `SZFRAC[fraccion]` | `SZFRAC8` | Define qué porción de la memoria se reserva para geocercas |
+| `SZFRAC` | set | `SZFRAC[fraccion]` | `SZFRAC8` | Define qué porción de la memoria se reserva para geocercas. Con las geocercas habilitadas, una fracción distinta se aplica en el próximo reinicio de cualquier tipo y (desde v1.09.29.T9) borra el registro interno y las geocercas |
 | `QZFRAC` | query | `QZFRAC` | `QZFRAC` | Consulta la porción de memoria reservada para geocercas |
 
 ### Comandos LAT y LON
@@ -565,7 +590,7 @@ Firmware: Spider 1.00.00 (Requiere módulo STELLAR DS100)
 Configura tiempos de anti-rebote para la señal de conexión celular CEL  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-general/configuraciones-de-contexto/comando-cxceldeb
 
-Firmware: Spider 1.00.00 · Smart 1.00.00
+Firmware: legacy devices only
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -603,7 +628,7 @@ Firmware: legacy devices only
 Ajusta el formato de las tramas TAIP — orden del número de mensaje, tipo de checksum y etiqueta de canal en las colas drenadas  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-general/configuraciones-de-contexto/comando-cxtaip
 
-Firmware: Zero 1.00.00 (Etiqueta de canal (3er dígito) desde v1.09.25) · Spider 1.00.00 (Etiqueta de canal (3er dígito) desde v1.09.25) · Smart 1.00.00 (Etiqueta de canal (3er dígito) desde v1.09.25)
+Firmware: Zero 1.00.00 (Checksum (2do dígito) desde v1.09.10.T2; etiqueta de canal (3er dígito) desde v1.09.25.T1) · Spider 1.00.00 (Checksum (2do dígito) desde v1.09.10.T2; etiqueta de canal (3er dígito) desde v1.09.25.T1) · Smart 1.00.00 (Checksum (2do dígito) desde v1.09.10.T2; etiqueta de canal (3er dígito) desde v1.09.25.T1)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -643,7 +668,7 @@ Firmware: Spider 1.00.00 · Smart 1.00.00
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCXTY` | set | `SCXTYaabbcd` | `SCXTY020300` | Configura el modo de captura transparente del puerto serial |
+| `SCXTY` | set | `SCXTYaabbc[d]` | `SCXTY020300` | Configura el modo de captura transparente del puerto serial |
 | `QCXTY` | query | `QCXTY` | `QCXTY` | Consulta la configuración del modo de captura transparente |
 
 ### Comando CXVC
@@ -667,8 +692,8 @@ Firmware: Spider 1.00.00 · Smart 1.00.00
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `QCXVIN` | query | `QCXVIN` | `QCXVIN` | Consulta el factor de calibración actual de las entradas analógicas |
-| `SCXVIN` | set | `SCXVINbbbb` | `SCXVIN2400` | Calibra las lecturas de tensión de las entradas analógicas |
+| `QCXVIN` | query | `QCXVIN` | `QCXVIN` | Consulta el factor de calibración actual (en equipos IoT, el de la tensión de alimentación VBat) |
+| `SCXVIN` | set | `SCXVINbbbb` | `SCXVIN2400` | Calibra la lectura de tensión tomando como referencia la alimentación aplicada (en equipos IoT calibra solo la tensión de alimentación VBat) |
 
 ### Comando RESET
 
@@ -683,14 +708,17 @@ Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
 
 ### Comando RTC
 
-Sincronización del reloj interno del dispositivo GPS mediante NTP, HTTP o configuración manual  
+Reloj interno del dispositivo GPS - hora automática de la red (NTP), sincronización a pedido y configuración manual  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-general/configuraciones-y-consulta-de-parametros/comando-rtc
 
-Firmware: Zero 1.09.17 (NTP/HTTP + manual; WiFi según modelo) · Spider 1.09.17 (NTP/HTTP + manual) · Smart 1.09.17 (NTP/HTTP + manual)
+Firmware: Zero 1.09.17 (NTP/HTTP + manual; WiFi según modelo; SCXRTC2, QRTC y SRTC AUTO asincrónico desde v1.09.29.T10) · Spider 1.09.17 (NTP/HTTP + manual; SCXRTC2, QRTC y SRTC AUTO asincrónico desde v1.09.29.T10) · Smart 1.09.17 (NTP/HTTP + manual; SCXRTC2, QRTC y SRTC AUTO asincrónico desde v1.09.29.T10)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SRTC` | set | `SRTC AUTO` | `SRTC AUTO` | Sincroniza automáticamente probando todos los métodos disponibles |
+| `SCXRTC` | set | `SCXRTCmodo[,horas]` | `SCXRTC2,24` | Configura la validación de la hora del GPS y la hora automática de la red (valor 2 desde v1.09.29.T10) |
+| `QCXRTC` | query | `QCXRTC` | `QCXRTC` | Consulta la configuración de la hora (valor 2 y horas desde v1.09.29.T10) |
+| `QRTC` | query | `QRTC` | `QRTC` | Consulta la fuente y la antigüedad de la última hora aplicada (desde v1.09.29.T10) |
+| `SRTC` | set | `SRTC AUTO` | `SRTC AUTO` | Busca la hora ahora - WiFi NTP y después celular (asincrónico desde v1.09.29.T10) |
 | `SRTC` | set | `SRTC CEL NTP` | `SRTC CEL NTP` | Sincroniza via celular usando protocolo NTP |
 | `SRTC` | set | `SRTC CEL HTTP` | `SRTC CEL HTTP` | Sincroniza via celular usando API HTTP |
 | `SRTC` | set | `SRTC WIF NTP` | `SRTC WIF NTP` | Sincroniza via WiFi usando protocolo NTP nativo |
@@ -781,10 +809,10 @@ Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
 
 ### Comando BS IoT
 
-Configuración de hasta 4 sensores BLE con soporte para iBeacon, Eddystone, sensores Rinho y Escort.  
+Configuración de hasta 4 sensores BLE con soporte para iBeacon, Eddystone, sensores Rinho, Escort, Technoton y Eurosens.  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/bluetooth-low-energy-ble/comando-bs-iot
 
-Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
+Firmware: Zero 1.00.00 (Tipo 40 desde v1.09.24; tipo 50 desde v1.09.27; tipos 60-63 desde v1.09.28) · Spider 1.00.00 (Tipo 40 desde v1.09.24; tipo 50 desde v1.09.27; tipos 60-63 desde v1.09.28) · Smart 1.00.00 (Tipo 40 desde v1.09.24; tipo 50 desde v1.09.27; tipos 60-63 desde v1.09.28)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -828,7 +856,7 @@ Firmware: Zero 1.01.17 (Requiere firmware .nimble.ota) · Spider 1.01.17 (Requie
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCXBTH` | set | `SCXBTHa,nombre,pin,timeout,peer` | `SCXBTH1,MiDispositivo,1234,10,TRACTOR_01` | Configura el módulo Bluetooth BLE para comunicación SPP y el enlace entre equipos |
+| `SCXBTH` | set | `SCXBTHa,nombre,pin,timeout,peer` | `SCXBTH1,MiDispositivo,R7k2Wq94,10,TRACTOR_01` | Configura el módulo Bluetooth BLE para comunicación SPP y el enlace entre equipos |
 | `QCXBTH` | query | `QCXBTH` | `QCXBTH` | Consulta la configuración del módulo Bluetooth BLE |
 
 ### Comando CANPF
@@ -848,7 +876,7 @@ Firmware: Spider 1.09.20 (Sólo equipos con bus CAN. Desde v1.09.20 (T1)) · Sma
 Configura el módulo CAN para lectura de datos del vehículo  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/canbus/comando-cxcan
 
-Firmware: Spider 1.00.00 (Parámetros eee y f desde v1.02.06; 1M desde v1.09.21) · Smart 1.00.00 (Parámetros eee y f desde v1.02.06; 1M desde v1.09.21)
+Firmware: Spider 1.00.00 (Parámetros eee y f desde v1.02.06; 1M desde v1.09.21; odolitro por software (ECU29) desde v1.09.28; velocidades de 25K a 125K, AUTO, modo 2 (con la ignición), CANERR e indicador en el LED desde v1.09.31) · Smart 1.00.00 (Parámetros eee y f desde v1.02.06; 1M desde v1.09.21; odolitro por software (ECU29) desde v1.09.28; velocidades de 25K a 125K, AUTO, modo 2 (con la ignición), CANERR e indicador en el LED desde v1.09.31)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -860,7 +888,7 @@ Firmware: Spider 1.00.00 (Parámetros eee y f desde v1.02.06; 1M desde v1.09.21)
 Lectura de códigos de falla de la ECU (DTC): J1939 (SPN/FMI) en camiones y maquinaria, OBD2 (P0xxx) en livianos.  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/canbus/comando-cxdtc
 
-Firmware: Spider 1.09.27 · Smart 1.09.27
+Firmware: Spider 1.09.27.T1 (destino (5º campo de SCXDTC) desde v1.09.27.T4; OBD2 desde v1.09.27.T9) · Smart 1.09.27.T1 (destino (5º campo de SCXDTC) desde v1.09.27.T4; OBD2 desde v1.09.27.T9)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -871,15 +899,15 @@ Firmware: Spider 1.09.27 · Smart 1.09.27
 
 ### Comando CXECU
 
-Configuración de hasta 29 parsers personalizados para extraer datos específicos de mensajes CAN del vehículo.  
+Configuración de parsers personalizados para extraer señales de mensajes CAN del vehículo, incluidas señales multiplexadas.  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/canbus/comando-cxecu
 
-Firmware: Spider 1.00.00 · Smart 1.00.00
+Firmware: Spider 1.00.00 (Selector (mux), factor/offset exactos y prioridad sobre el protocolo nativo desde v1.09.28; modo contador (C) desde v1.09.31) · Smart 1.00.00 (Selector (mux), factor/offset exactos y prioridad sobre el protocolo nativo desde v1.09.28; modo contador (C) desde v1.09.31)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCXECU` | set | `SCXECU[idx][enable],[can_id],[start_bit],[length],[factor],[offset],[min],[max],[endian],[signed]` | `SCXECU00E,3E8,24,16,0.125,0,0,8000,BE,U` | Configura parsers personalizados para extraer datos específicos de mensajes CAN |
-| `QCXECU` | query | `QCXECU[idx]` | `QCXECU00` | Consulta la configuración de un parser ECU específico |
+| `SCXECU` | set | `SCXECU[idx][enable],[can_id],[start_bit],[length],[factor],[offset],[min],[max],[endian],[signed][,mux_start,mux_len,mux_valor]` | `SCXECU25E,18FD7D17,21,3,1,0,0,7,BE,U,4,4,3` | Configura un parser personalizado para extraer una señal de un mensaje CAN, con selector (mux) opcional |
+| `QCXECU` | query | `QCXECU[idx]` | `QCXECU25` | Consulta la configuración de un parser ECU específico |
 | `CCXECU` | action | `CCXECU[idx] \| CCXECU99` | `CCXECU00` | Borra la configuración de un parser ECU específico, o de todos con CCXECU99 |
 
 ### Comando CXEKU
@@ -896,18 +924,19 @@ Firmware: Spider 1.09.19 · Smart 1.09.19
 
 ### Comando ECU
 
-Consulta de variables CAN del vehículo con formato de salida y timeout configurables.  
+Consulta de variables CAN del vehículo con formato de salida y antigüedad máxima configurables, y carga manual de valores (incluido el odolitro por software).  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/canbus/comando-ecu
 
-Firmware: Spider 1.00.00 · Smart 1.00.00
+Firmware: Spider 1.00.00 (ECU29 (odolitro por software) desde v1.09.28) · Smart 1.00.00 (ECU29 (odolitro por software) desde v1.09.28)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `QECU` | query | `QECUxxaa..aa:bb..bb:cc..cc` | `QECU00%d:2:-40` | Consulta variables CAN del vehículo con formato de salida y timeout configurables |
+| `QECU` | query | `QECUxxaa..aa:bb..bb:cc..cc` | `QECU06%.1f:2:-40` | Consulta una variable CAN del vehículo con formato de salida y antigüedad máxima configurables |
+| `SECU` | set | `SECUxx,valor \| SECUxx*` | `SECU29,15230` | Carga a mano el valor de una variable ECU, o la vuelve a "sin dato" |
 
 ### Comandos CANxx
 
-Familia de comandos CAN00-CAN05 para lectura de parámetros del vehículo vía J1939, OBD-II y protocolos de trailer.  
+Familia de comandos CAN00-CAN06 para lectura de parámetros del vehículo vía J1939, OBD-II y protocolos de trailer, lectura del VIN y diagnóstico del controlador CAN.  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/canbus/comandos-canxx
 
 Firmware: Spider 1.00.00 · Smart 1.00.00
@@ -918,7 +947,9 @@ Firmware: Spider 1.00.00 · Smart 1.00.00
 | `QCAN` | query | `QCAN01` | `QCAN01` | Lee el banco de parámetros OBD-II/J1850 para vehículos livianos, incluyendo VIN |
 | `QCAN` | query | `QCAN02` | `QCAN02` | Banco reservado para trailer ABS/EBS; en el firmware actual la rama está deprecada y no devuelve ningún dato |
 | `QCAN` | query | `QCAN03` | `QCAN03` | Lee el banco J1939 en formato de ancho fijo, pensado para integrarse en reportes de usuario Ux |
+| `QCAN` | query | `QCAN04` | `QCAN04` | Lee el VIN (número de identificación del vehículo) informado por la ECU |
 | `QCAN` | query | `QCAN05` | `QCAN05` | Lee la tasa de consumo de combustible (FuelRate) por hardware y por software, y el sensor MAF |
+| `QCAN` | query | `QCAN06` | `QCAN06` | Consulta el estado del controlador CAN y sus contadores de error desde el arranque |
 
 ### Comando UT
 
@@ -954,7 +985,7 @@ Firmware: Spider 1.05.00 (Campo Order y QCXDLST desde v1.09.23) · Smart 1.05.00
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCXDL` | set | `SCXDL<Ena>,<Dst>,<Reint>,<Time>,<Order>` | `SCXDL1,WIF,3,100,0` | Configura el envío automático de registros del datalog al servidor |
+| `SCXDL` | set | `SCXDL<Ena>,<Dst>,<Reint>,<Time>,<Order>` | `SCXDL1,WIF,0,10,0` | Configura el envío automático de registros del datalog al servidor |
 | `SCXDLE` | action | `SCXDLE` | `SCXDLE` | Cancela el envío de reportes pendientes manteniendo los datos en el LOG |
 | `QCXDL` | query | `QCXDL` | `QCXDL` | Consulta la configuración de envío automático de datalog |
 | `QCXDLST` | query | `QCXDLST` | `QCXDLST` | Consulta el estado runtime del motor de envío de datalog (diagnóstico) |
@@ -977,22 +1008,24 @@ Firmware: Zero 1.05.00 (Parámetros opcionales v1.08.02+) · Spider 1.05.00 (Par
 
 ### Calibración de Ejes
 
-Calibración del acelerómetro para mediciones precisas de inclinación, movimiento y detección de maniobras  
+Calibración del acelerómetro: SCALINT nivela en reposo y mide el yaw manejando; seguimiento con QCALSTAT y QCALYAW, carga manual con SCAL y consulta con QCAL  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/dinamica-de-movimiento/calibracion-de-ejes
 
-Firmware: Zero 1.09.15 · Spider 1.09.15 · Smart 1.09.15
+Firmware: Zero 1.09.15 (SCALINT v2, QCALYAW y nuevo formato de QCALSTAT desde v1.09.28) · Spider 1.09.15 (SCALINT v2, QCALYAW y nuevo formato de QCALSTAT desde v1.09.28) · Smart 1.09.15 (SCALINT v2, QCALYAW y nuevo formato de QCALSTAT desde v1.09.28)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SCALINT` | action | `SCALINT` | `SCALINT` | Inicia la calibración inteligente automática: detecta reposo para Roll/Pitch y usa GPS estable para Yaw, reintentando hasta completarse |
-| `SCALSTART` | action | `SCALSTART` | `SCALSTART` | Inicia la calibración automática completa (Roll/Pitch en reposo + Yaw por detección de movimiento frontal) |
-| `SCALSTART1` | action | `SCALSTART1` | `SCALSTART1` | Inicia sólo la calibración de Roll/Pitch mediante detección de reposo |
-| `SCALSTART2` | action | `SCALSTART2` | `SCALSTART2` | Inicia sólo la calibración de Yaw mediante detección de movimiento frontal |
-| `SCALSTOP` | action | `SCALSTOP` | `SCALSTOP` | Detiene cualquier proceso de calibración automática en curso |
-| `SCAL` | set | `SCALenable[,roll][,pitch][,yaw][,ox][,oy][,oz]` | `SCAL1,10,20,30` | Habilita/deshabilita la calibración manual y opcionalmente fija ángulos y offsets específicos; los campos omitidos preservan el valor actual |
-| `QCAL` | query | `QCAL` | `QCAL` | Consulta la configuración actual de calibración (habilitado, ángulos y offsets) |
-| `QCALMAT` | query | `QCALMAT` | `QCALMAT` | Consulta la matriz de transformación completa de calibración |
-| `QCALSTAT` | query | `QCALSTAT` | `QCALSTAT` | Consulta el estado actual del proceso de calibración automática |
+| `SCALINT` | action | `SCALINT` | `SCALINT` | Inicia la calibración automática: roll/pitch con el vehículo quieto y yaw manejando normal. Sobrevive reinicios hasta completarse o SCALSTOP; mandarlo de nuevo reinicia desde cero |
+| `SCALSTART` | action | `SCALSTART` | `SCALSTART` | Desde v1.09.28 es un alias de SCALINT (mismo proceso, mismo algoritmo de yaw) |
+| `SCALSTART1` | action | `SCALSTART1` | `SCALSTART1` | Sólo roll/pitch con el vehículo quieto (~20 s); guarda y termina, conserva el yaw. No sobrevive un reinicio |
+| `SCALSTART2` | action | `SCALSTART2` | `SCALSTART2` | Sólo yaw, manejando, sobre la calibración ya guardada (exige una calibración habilitada). Sobrevive reinicios |
+| `SCALSTOP` | action | `SCALSTOP` | `SCALSTOP` | Cancela la calibración en curso y vuelve a la calibración guardada tal cual (lo medido se descarta) |
+| `SCALNEXT` | action | `SCALNEXT` | `SCALNEXT` | Sin efecto desde v1.09.28 (contesta OK para no romper integraciones viejas) |
+| `SCAL` | set | `SCALenable[,roll][,pitch][,yaw][,ox][,oy][,oz]` | `SCAL1,10,20,30` | Carga manual de la calibración: habilita/deshabilita y opcionalmente fija ángulos y offsets; un campo vacío conserva el valor actual. Contesta con RCAL |
+| `QCAL` | query | `QCAL` | `QCAL` | Consulta la calibración en uso (habilitada, ángulos y offsets) |
+| `QCALMAT` | query | `QCALMAT` | `QCALMAT` | Consulta la matriz de transformación aplicada |
+| `QCALSTAT` | query | `QCALSTAT` | `QCALSTAT` | Consulta el progreso de la calibración en curso y el motivo por el que todavía no terminó |
+| `QCALYAW` | query | `QCALYAW` | `QCALYAW` | Diagnóstico detallado de la medición del yaw (desde v1.09.28) |
 
 ### Comando AC
 
@@ -1016,6 +1049,19 @@ Firmware: Zero 1.00.00 · Spider 1.00.00 · Smart 1.00.00
 |---|---|---|---|---|
 | `SCXAC` | set | `SCXACaaa` | `SCXAC016` | Configura el umbral de disparo para la detección de movimiento del acelerómetro |
 | `QCXAC` | query | `QCXAC` | `QCXAC` | Consulta el umbral actual del acelerómetro |
+
+### Comando CXCAL
+
+Calibración continua del acelerómetro: modo AUTO o FIJO (SCXCAL/QCXCAL), observador del nivelado y del yaw (QCALAUTO) y señal CAL para reglas y EVAL  
+Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/dinamica-de-movimiento/comando-cxcal
+
+Firmware: Zero 1.09.28 · Spider 1.09.28 · Smart 1.09.28
+
+| Command | Type | Syntax | Example | What it does |
+|---|---|---|---|---|
+| `SCXCAL` | set | `SCXCALm` | `SCXCAL1` | Elige el modo de la calibración: 1 = AUTO (el equipo mantiene su calibración solo), 0 = FIJO, R = vuelve a la calibración de antes de AUTO y pasa a FIJO |
+| `QCXCAL` | query | `QCXCAL` | `QCXCAL` | Consulta el modo de la calibración |
+| `QCALAUTO` | query | `QCALAUTO` | `QCALAUTO` | Consulta el observador de la calibración continua: nivelado votado en las paradas, cuánto se aparta del aplicado, correcciones de AUTO y pausa de HM |
 
 ### Comando HM
 
@@ -1127,13 +1173,16 @@ Firmware: legacy devices only
 Gestión de hasta 8 sensores de temperatura OneWire en dispositivos IoT  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/entradas-y-salidas/comando-dt-iot
 
-Firmware: Spider 1.00.00 · Smart 1.00.00
+Firmware: Spider 1.00.00 (Asignación automática (SDTAUTO, QDTAUTO, SDT PAINT) y varios DS18B20-PAR en el mismo cable desde v1.09.28) · Smart 1.00.00 (Asignación automática (SDTAUTO, QDTAUTO, SDT PAINT) y varios DS18B20-PAR en el mismo cable desde v1.09.28)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
 | `QDT` | query | `QDT` | `QDT` | Consulta todas las temperaturas de los 8 sensores OneWire |
 | `SDT` | set | `SDTaab,cccccccccccccccc` | `SDT071,2887F03F0700007F` | Configura ID único para un sensor específico |
 | `QDT` | query | `QDTaa` | `QDT07` | Consulta sensor específico por índice |
+| `QDTAUTO` | query | `QDTAUTO` | `QDTAUTO` | (Desde v1.09.28) Lista los sensores de temperatura del bus con su TH/TL y su DT, sin cambiar nada. La respuesta llega sola unos segundos después |
+| `SDTAUTO` | set | `SDTAUTO \| SDTAUTO RESET` | `SDTAUTO` | (Desde v1.09.28) Asigna los DT según el número grabado en TH/TL de cada sensor. Con RESET deshabilita y borra los 8 DT |
+| `SDTPAINT` | set | `SDT PAINTd[,ROM] \| SDT PAINT OFF[,ROM] \| SDT PAINT OFF ALL` | `SDT PAINT0` | (Desde v1.09.28) Graba en TH y TL de un sensor el número que lo lleva al DT indicado, o lo devuelve a fábrica (75/70) |
 
 ### Comando FC IoT
 
@@ -1147,7 +1196,7 @@ Firmware: Spider 1.05.02 (1 puerto FCT) · Smart 1.05.02 (2 puertos FCT)
 | `QFC` | query | `QFCaa` | `QFC00` | Consulta el valor de frecuencia de un medidor |
 | `SFC` | set | `SFCaaSbb..bb,cc..cc` | `SFC00S10000,1` | Configura factor de escala y base de tiempo para medidor de frecuencia |
 | `QFCT` | query | `QFCTaa` | `QFCT00` | Consulta configuración de disparador por umbral de frecuencia |
-| `SFCT` | set | `SFCTaabccccc` | `SFCT00012000` | Configura disparador por umbral de frecuencia |
+| `SFCT` | set | `SFCTaabccccc` | `SFCT00012000` | Configura disparador por umbral de frecuencia (se activa con frecuencia mayor o igual al umbral) |
 
 ### Comando IO
 
@@ -1190,12 +1239,12 @@ Firmware: Spider 1.00.00 (1 puerto OW) · Smart 1.00.00 (2 puertos OW)
 Contador de ráfagas de pulsos — lee códigos que un equipo externo emite como cantidad de pulsos (códigos de destello, fallas de controladores)  
 Docs: https://docs.rinho.com.ar/comandos/configuracion-y-consulta-de-estados/entradas-y-salidas/comando-pb-iot
 
-Firmware: Spider 1.09.25 · Smart 1.09.25
+Firmware: Spider 1.09.25.T2 (SPB en una línea desde v1.09.25.T3; SPBiiZ desde v1.09.25.T4) · Smart 1.09.25.T2 (SPB en una línea desde v1.09.25.T3; SPBiiZ desde v1.09.25.T4)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `SPB` | set | `SPBii[,]gap,deb,par,min,max` | `SPB00,200,20,1,2,32` | Configura el contador de ráfagas en una línea |
-| `SPB` | set | `SPBiiGms \| SPBiiDms \| SPBiiPp \| SPBiiRmin,max \| SPBiiZ` | `SPB00G200` | Ajusta un parámetro individual (G=gap, D=debounce, P=paridad, R=rango) o resetea el contador (Z) |
+| `SPB` | set | `SPBii[,]gap,deb,par,min,max` | `SPB00,200,20,1,2,32` | Configura el contador de ráfagas en una línea (desde v1.09.25.T3) |
+| `SPB` | set | `SPBiiGms \| SPBiiDms \| SPBiiPp \| SPBiiRmin,max \| SPBiiZ` | `SPB00G200` | Ajusta un parámetro individual (G=gap, D=debounce, P=paridad, R=rango) o resetea el contador (Z, desde v1.09.25.T4) |
 | `QPB` | query | `QPBii` | `QPB00` | Consulta configuración y último conteo del puerto |
 
 ### Comando PC IoT
@@ -1208,8 +1257,8 @@ Firmware: Spider 1.05.02 (1 puerto PC) · Smart 1.05.02 (2 puertos PC)
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
 | `QPC` | query | `QPCaa` | `QPC00` | Consulta el valor y parámetros de un contador de pulsos |
-| `SPC` | set | `SPCaaKbb..bb` | `SPC00K500` | Configura el factor de escala de un contador de pulsos |
-| `SPC` | set | `SPCaaScc..cc` | `SPC00S1000.500` | Define el valor actual del contador de pulsos |
+| `SPC` | set | `SPCaaKbb..bb` | `SPC00K500` | Configura el factor de escala de un contador de pulsos (con factor 0 el contador no cuenta) |
+| `SPC` | set | `SPCaaScc..cc` | `SPC00S1000.500` | Define el valor actual del contador de pulsos (sin efecto con factor 0; se pierde al reiniciar) |
 | `SPC` | action | `SPCaaR` | `SPC00R` | Reinicia el contador de pulsos a cero |
 
 ### Comando GC
@@ -1362,13 +1411,13 @@ Firmware: Zero 1.09.19 · Spider 1.09.19 · Smart 1.09.19
 Parámetros de IDLE, NEUTRAL y configuración del módulo TRIP  
 Docs: https://docs.rinho.com.ar/comandos/modulo-trip/configuracion
 
-Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
+Firmware: Zero 1.09.20.T5 (Módulo TRIP en Zero IoT desde v1.09.20 T5 (modo GPS-only, sin CAN)) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `STPIDLECFG` | set | `STPIDLECFG,<time_s>,<rpm>` | `STPIDLECFG,300,1000` | Configura tiempo mínimo y RPM máximo para considerar el vehículo en estado IDLE |
+| `STPIDLECFG` | set | `STPIDLECFG,<time_s>,<rpm>` | `STPIDLECFG,300,1000` | Configura el RPM máximo del estado IDLE (ralentí con 0 < RPM ≤ rpm y velocidad ≤ 5 km/h); el parámetro de tiempo está reservado y no tiene efecto |
 | `QTPIDLECFG` | query | `QTPIDLECFG` | `QTPIDLECFG` | Consulta la configuración de umbrales IDLE |
-| `STPNEUCFG` | set | `STPNEUCFG,<speed_kmh>` | `STPNEUCFG,30` | Configura la velocidad máxima para detectar el estado NEUTRAL |
+| `STPNEUCFG` | set | `STPNEUCFG,<speed_kmh>` | `STPNEUCFG,30` | Configura la velocidad máxima para detectar el estado NEUTRAL (sin velocidad mínima; además RPM > rpm de IDLE + 200, acelerador < 10% y datos CAN de menos de 10 s) |
 | `QTPNEUCFG` | query | `QTPNEUCFG` | `QTPNEUCFG` | Consulta la velocidad configurada para NEUTRAL |
 | `STPNEUEN` | set | `STPNEUEN,<enable>` | `STPNEUEN,1` | Habilita o deshabilita la detección de estado NEUTRAL |
 | `QTPNEUEN` | query | `QTPNEUEN` | `QTPNEUEN` | Consulta si la detección NEUTRAL está habilitada |
@@ -1378,7 +1427,7 @@ Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.
 Gestión de contadores genéricos de eventos de conducción  
 Docs: https://docs.rinho.com.ar/comandos/modulo-trip/contadores-gc
 
-Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
+Firmware: Zero 1.09.20.T5 (Módulo TRIP en Zero IoT desde v1.09.20 T5 (modo GPS-only, sin CAN)) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -1393,7 +1442,7 @@ Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.
 Comandos para iniciar, detener y consultar estado de viajes  
 Docs: https://docs.rinho.com.ar/comandos/modulo-trip/control-de-viajes
 
-Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
+Firmware: Zero 1.09.20.T5 (Módulo TRIP en Zero IoT desde v1.09.20 T5 (modo GPS-only, sin CAN)) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -1413,14 +1462,14 @@ Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.
 Sistema de puntuación de conducción configurable  
 Docs: https://docs.rinho.com.ar/comandos/modulo-trip/drive-score
 
-Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
+Firmware: Zero 1.09.20.T5 (Módulo TRIP en Zero IoT desde v1.09.20 T5 (modo GPS-only, sin CAN)) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
 | `QTPSCO` | query | `QTPSCO` | `QTPSCO` | Obtiene el puntaje de conducción (Drive Score) del viaje actual o último finalizado |
-| `STPSCOEN` | set | `STPSCOEN,<enable>` | `STPSCOEN,1` | Habilita o deshabilita el cálculo de Drive Score |
+| `STPSCOEN` | set | `STPSCOEN,<enable>` | `STPSCOEN,1` | Habilita o deshabilita el cálculo de Drive Score (deshabilitado, QTPSCO devuelve el BASE sin recortar) |
 | `QTPSCOEN` | query | `QTPSCOEN` | `QTPSCOEN` | Consulta si el Drive Score está habilitado |
-| `STPSCOCFG` | set | `STPSCOCFG,<p0>,<p1>,<p2>,<p3>,<p4>,<p5>,<p6>,<p7>,<p8>,<p9>,<p10>,<p11>,<p12>,<p13>,<p14>,<p15>` | `STPSCOCFG,-5,-5,-8,-10,-5,0,0,0,-1,2,-10,-5,-5,-3,100,100` | Configura los 16 pesos y parámetros del cálculo de Drive Score |
+| `STPSCOCFG` | set | `STPSCOCFG,<p0>,<p1>,<p2>,<p3>,<p4>,<p5>,<p6>,<p7>,<p8>,<p9>,<p10>,<p11>,<p12>,<p13>,<p14>,<p15>` | `STPSCOCFG,-5,-5,-8,-10,-5,0,0,0,-1,2,-10,-5,-5,-3,100,100` | Configura los 16 pesos y parámetros del cálculo de Drive Score (sin validación de rango; pesos -128 a 127, divisor y base 0 a 255) |
 | `QTPSCOCFG` | query | `QTPSCOCFG` | `QTPSCOCFG` | Consulta la configuración actual de pesos del Drive Score |
 
 ### Estadísticas Globales
@@ -1428,7 +1477,7 @@ Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.
 Tacógrafo y odómetro de por vida del vehículo  
 Docs: https://docs.rinho.com.ar/comandos/modulo-trip/estadisticas-globales
 
-Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
+Firmware: Zero 1.09.20.T5 (Módulo TRIP en Zero IoT desde v1.09.20 T5 (modo GPS-only, sin CAN)) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -1446,7 +1495,7 @@ Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.
 Distribución de tiempo por rangos de velocidad, RPM, acelerador y turbo  
 Docs: https://docs.rinho.com.ar/comandos/modulo-trip/histogramas
 
-Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
+Firmware: Zero 1.09.20.T5 (Módulo TRIP en Zero IoT desde v1.09.20 T5 (modo GPS-only, sin CAN)) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -1469,7 +1518,7 @@ Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.
 Reportes R0-R10 con datos completos del viaje  
 Docs: https://docs.rinho.com.ar/comandos/modulo-trip/reportes
 
-Firmware: Zero 1.09.20 (Módulo TRIP en Zero IoT desde v1.09.20) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
+Firmware: Zero 1.09.20.T5 (Módulo TRIP en Zero IoT desde v1.09.20 T5 (modo GPS-only, sin CAN)) · Spider 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error) · Smart 1.09.17 (Requiere firmware con el módulo TRIP (desde v1.09.17 T8); sin él los comandos TP responden error)
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
@@ -1648,14 +1697,14 @@ Firmware: Zero — · Spider — · Smart —
 
 ### Reporte MV
 
-Reporte MV: log de movimiento para accidentología y perfil de conducción. 100 registros de acelerómetro, uno cada 80 ms, de unos 4 s antes a unos 4 s después del disparo.  
+Reporte MV: log de movimiento para accidentología y perfil de conducción. 100 registros de acelerómetro, uno cada 100 ms, de 5 s antes a 5 s después del disparo.  
 Docs: https://docs.rinho.com.ar/mensajes-de-posicion/reportes-aplicados/reporte-mv
 
 Firmware: Zero — · Spider — · Smart —
 
 | Command | Type | Syntax | Example | What it does |
 |---|---|---|---|---|
-| `GMV` | generate | `GMVbbc` | `GMV00H` | Dispara el volcado de 100 registros de acelerómetro (unos 4 s antes y unos 4 s después del comando, uno cada 80 ms) y los emite como reportes MV. Desde v1.09.28 manda antes una trama RCAL de 9 campos con la calibración de montaje de ese momento. |
+| `GMV` | generate | `GMVbbc` | `GMV00H` | Dispara el volcado de 100 registros de acelerómetro (5 s antes y 5 s después del comando, uno cada 100 ms) y los emite como reportes MV. Desde v1.09.28 manda antes una trama RCAL de 9 campos con la calibración de montaje de ese momento. |
 
 ### Reporte SC
 
