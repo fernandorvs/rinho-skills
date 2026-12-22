@@ -1392,7 +1392,7 @@ Activar o desactivar una salida (corte, sirena, traba, buzzer) con un mensaje de
 | `largoOn` | `6` |  | Cantidad de letras de palabraOn. Tiene que ser EXACTA: es el largo del tramo que se compara (ACTIVA = 6). Si no coincide, nunca dispara. |
 | `palabraOff` | `DESACTIVAR` |  | Texto del SMS que apaga la salida. Mismas reglas que palabraOn. |
 | `largoOff` | `10` |  | Cantidad de letras de palabraOff (DESACTIVAR = 10). |
-| `salida` | `00` |  | Salida a mover, dos dígitos. El Zero y el PI tienen una sola (00); Spider y Smart, 00 a 02. |
+| `salida` | `00` |  | Salida a mover, dos dígitos. El Zero tiene una sola (00); el PI, 00 y 01 (el de hardware 6330, sólo 00); Spider y Smart, 00 a 02. |
 | `posicion` | `5` |  | Desde qué carácter de la respuesta de QXB se compara. 5 saltea el prefijo 'RXBnn'. ES LO QUE HAY QUE AJUSTAR EN BANCO: con fuente M el capturador recibe también lo que el módem dice alrededor del SMS (aviso de mensaje, número, fecha), así que la palabra puede no empezar justo ahí. |
 
 **Resolved example**
